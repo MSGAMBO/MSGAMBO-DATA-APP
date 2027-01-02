@@ -25,4 +25,18 @@
 let kind='airtime',orders=[];function showPage(id,btn){['home','buy','history','account'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
 function openBuy(k){kind=k;document.getElementById('heading').textContent=k==='data'?'Buy Data':'Buy Airtime';document.getElementById('amountArea').classList.toggle('hidden',k==='data');document.getElementById('bundleArea').classList.toggle('hidden',k!=='data');showPage('buy')}
 function submitOrder(){let phone=document.getElementById('phone').value.trim();if(!/^0[0-9]{10}$/.test(phone)){alert('Shigar da lambar waya mai lamba 11');return}let amount=kind==='data'?Number(document.getElementById('bundle').value):Number(document.getElementById('amount').value);if(!amount||amount<50){alert('Shigar da adadin da ya dace');return}orders.unshift({kind,network:document.getElementById('network').value,phone,amount});document.getElementById('historyList').innerHTML=orders.map(o=>`<div class="item"><span>${o.kind.toUpperCase()} · ${o.network}<br><small class="muted">${o.phone} · DEMO NOT SENT</small></span><b>₦${o.amount.toLocaleString()}</b></div>`).join('');showPage('history',document.querySelectorAll('nav button')[1]);alert('Demo order kawai — ba a aika transaction na gaske ba')}
-</script></body></html>
+</script></script>
+
+<script>
+fetch('https://msgambo-data.onrender.com/health')
+  .then(response => response.json())
+  .then(data => {
+    console.log('MSGAMBO DATA BACKEND:', data);
+  })
+  .catch(error => {
+    console.log('Backend connection failed:', error);
+  });
+</script>
+
+</body>
+</html></body></html>
