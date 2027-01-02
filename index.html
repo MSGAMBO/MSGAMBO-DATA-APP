@@ -1,42 +1,265 @@
-<!doctype html>
-<html lang="ha"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0d"><title>MSGAMBO DATA</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>MSGAMBO DATA</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0b0d;color:#f7f5ef;font-family:Arial,sans-serif}header{padding:22px 18px;background:linear-gradient(130deg,#191714,#0c0c0e);border-bottom:1px solid #4a3a1b}.brand{font-weight:900;letter-spacing:1.5px;color:#d7ad55;font-size:22px}.tag,.muted{color:#aaaab2;font-size:11px}main{max-width:540px;margin:auto;padding:17px 14px 90px}.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#aaa}.pill{border:1px solid #6e5524;color:#d7ad55;border-radius:30px;padding:5px 9px;font-size:10px}.balance{padding:19px;border-radius:18px;background:linear-gradient(125deg,#d9b45f,#8a6428);color:#17130b;margin-top:15px}.money{font-size:31px;font-weight:900;margin:7px 0}h2{font-size:16px;margin:23px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile,.panel{background:#17171b;border:1px solid #303037;border-radius:15px;padding:15px;color:white}.tile{text-align:left;min-height:105px}.tile span{font-size:24px}.tile b{display:block;margin:9px 0 4px}.tile small{color:#aaa;font-size:11px}.panel{margin-top:14px}label{display:block;font-size:12px;color:#c9c9ce;margin:13px 0 6px}input,select{width:100%;padding:13px;border-radius:10px;background:#0d0d10;border:1px solid #3b3b43;color:white;font-size:15px}.btn{width:100%;border:0;background:#d7ad55;color:#17130b;font-weight:800;border-radius:11px;padding:14px;margin-top:15px}.secondary{border:1px solid #4a4a52;background:#25252a;color:white;border-radius:10px;padding:10px}.hidden{display:none}.muted{line-height:1.5}nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#141418;border-top:1px solid #303037;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}nav button{background:none;border:0;color:#aaa;font-size:11px}nav button.active{color:#d7ad55}.item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #303037;font-size:12px}
-</style></head><body>
-<header><div class="brand">MSGAMBO DATA</div><div class="tag">SMART DIGITAL SERVICES</div></header><main>
-<section id="home"><div class="top"><b style="color:white">Welcome to MSGAMBO DATA 👋</b><span class="pill">DEMO MODE</span></div>
-<div class="balance"><b>DEMO WALLET BALANCE</b><div class="money">₦0.00</div><small>Demo only · No real money stored</small></div>
-<h2>Our Services</h2><div class="grid">
-<button class="tile" onclick="openBuy('airtime')"><span>📱</span><b>Buy Airtime</b><small>Quick recharge</small></button>
-<button class="tile" onclick="openBuy('data')"><span>🌐</span><b>Buy Data</b><small>Data bundles</small></button>
-<button class="tile" onclick="alert('Electricity zai zo nan gaba')"><span>💡</span><b>Electricity</b><small>Coming soon</small></button>
-<button class="tile" onclick="alert('TV subscription zai zo nan gaba')"><span>📺</span><b>TV Subscription</b><small>Coming soon</small></button></div>
-<div class="panel"><b>Fast • Simple • Reliable</b><p class="muted">Wannan sigar demo ce; ba ta karɓar kuɗi ko aika airtime/data na gaske.</p></div></section>
-<section id="buy" class="hidden"><button class="secondary" onclick="showPage('home')">← Back</button><h2 id="heading">Buy Airtime</h2><div class="panel">
-<label>Network</label><select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
-<label>Phone number</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="080XXXXXXXX">
-<div id="amountArea"><label>Amount (₦)</label><input id="amount" type="number" min="50" placeholder="500"></div>
-<div id="bundleArea" class="hidden"><label>Data bundle (sample price)</label><select id="bundle"><option value="320">1GB — ₦320</option><option value="580">2GB — ₦580</option><option value="850">3GB — ₦850</option><option value="1400">5GB — ₦1,400</option><option value="2750">10GB — ₦2,750</option></select><p class="muted">Farashin misali ne; sai an tabbatar da wholesale price kafin sayarwa.</p></div>
-<button class="btn" onclick="submitOrder()">Review demo order</button><p class="muted">Kada ka shigar da PIN, OTP, BVN, bayanan banki ko API keys.</p></div></section>
-<section id="history" class="hidden"><h2>Transaction History</h2><div class="panel" id="historyList"><p class="muted">Babu demo transaction tukuna.</p></div></section>
-<section id="account" class="hidden"><h2>Account & Support</h2><div class="panel"><b>MSGAMBO DATA</b><p class="muted">Frontend demo version 1.0. Real transactions suna buƙatar ingantaccen live API da backend mai tsaro. Kada a saka secret keys a frontend ko GitHub.</p></div></section>
-</main><nav><button class="active" onclick="showPage('home',this)">⌂<br>Home</button><button onclick="showPage('history',this)">▤<br>History</button><button onclick="showPage('account',this)">◎<br>Account</button></nav>
-<script>
-let kind='airtime',orders=[];function showPage(id,btn){['home','buy','history','account'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
-function openBuy(k){kind=k;document.getElementById('heading').textContent=k==='data'?'Buy Data':'Buy Airtime';document.getElementById('amountArea').classList.toggle('hidden',k==='data');document.getElementById('bundleArea').classList.toggle('hidden',k!=='data');showPage('buy')}
-function submitOrder(){let phone=document.getElementById('phone').value.trim();if(!/^0[0-9]{10}$/.test(phone)){alert('Shigar da lambar waya mai lamba 11');return}let amount=kind==='data'?Number(document.getElementById('bundle').value):Number(document.getElementById('amount').value);if(!amount||amount<50){alert('Shigar da adadin da ya dace');return}orders.unshift({kind,network:document.getElementById('network').value,phone,amount});document.getElementById('historyList').innerHTML=orders.map(o=>`<div class="item"><span>${o.kind.toUpperCase()} · ${o.network}<br><small class="muted">${o.phone} · DEMO NOT SENT</small></span><b>₦${o.amount.toLocaleString()}</b></div>`).join('');showPage('history',document.querySelectorAll('nav button')[1]);alert('Demo order kawai — ba a aika transaction na gaske ba')}
-</script></script>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:#f5f5f5;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ padding:20px;background:#101a2b;
+ border-bottom:1px solid #c9a44c;
+ display:flex;justify-content:space-between;align-items:center
+}
+.logo{font-size:21px;font-weight:bold;color:#e5bd62}
+.logo span{color:white}
+.status{font-size:11px;color:#b8c0ce}
+main{padding:17px;max-width:650px;margin:auto}
+h2{font-size:20px;margin:12px 0}
+.card{
+ background:#111d30;border:1px solid #26364d;
+ border-radius:15px;padding:18px;margin-bottom:16px
+}
+.balance{
+ background:linear-gradient(130deg,#182943,#29344b);
+ border:1px solid #c9a44c;border-radius:17px;
+ padding:22px;margin-bottom:18px
+}
+.balance small{color:#c6cbd4}
+.amount{font-size:30px;font-weight:bold;margin:10px 0;color:#eac66e}
+.demo{font-size:11px;color:#f2c66c}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.service{
+ background:#111d30;border:1px solid #26364d;
+ border-radius:13px;padding:17px 10px;text-align:center;
+ cursor:pointer;color:white
+}
+.service b{display:block;margin-top:9px}
+button{
+ background:#d6ad50;color:#10131a;border:0;
+ border-radius:9px;padding:13px;font-weight:bold;
+ width:100%;cursor:pointer;margin-top:10px
+}
+input,select{
+ width:100%;padding:14px;margin:8px 0 13px;
+ border-radius:9px;border:1px solid #35445a;
+ background:#0a1322;color:white;font-size:15px
+}
+label{font-size:13px;color:#cbd3df}
+.page{display:none}
+.page.active{display:block}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101a2b;border-top:1px solid #344258;
+ display:flex;justify-content:space-around;padding:10px 2px;
+ z-index:5
+}
+.nav button{
+ background:transparent;color:#aeb9c9;
+ font-size:11px;margin:0;padding:8px 3px;width:auto
+}
+.nav button.active{color:#eac66e}
+.item{
+ padding:13px 0;border-bottom:1px solid #29364a;
+ font-size:13px
+}
+.note{font-size:12px;color:#aeb9c9;line-height:1.6}
+.gold{color:#eac66e}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MSGAMBO <span>DATA</span></div>
+ <div class="status">SMART DIGITAL SERVICES</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="balance">
+  <small>DEMO WALLET BALANCE</small>
+  <div class="amount">₦0.00</div>
+  <div class="demo">DEMO ACCOUNT — NOT REAL MONEY</div>
+ </div>
+
+ <h2>Welcome to MSGAMBO DATA</h2>
+ <p class="note">Your digital services platform.</p>
+
+ <div class="grid">
+  <div class="service" onclick="showPage('airtime')">📱<b>Buy Airtime</b></div>
+  <div class="service" onclick="showPage('data')">🌐<b>Buy Data</b></div>
+  <div class="service" onclick="showPage('wallet')">💳<b>Wallet</b></div>
+  <div class="service" onclick="showPage('history')">📋<b>History</b></div>
+  <div class="service">📺<b>TV Subscription</b><small>Coming soon</small></div>
+  <div class="service">⚡<b>Electricity</b><small>Coming soon</small></div>
+ </div>
+
+ <div class="card" style="margin-top:18px">
+  <b class="gold">Backend connection</b>
+  <p class="note">Duba matsayin Render backend ta wannan link:</p>
+  <a href="https://msgambo-data.onrender.com/health"
+  target="_blank" style="color:#eac66e">Check MSGAMBO DATA Server</a>
+  <p class="note">Wannan yana duba server ne kawai, ba yana tabbatar da sayen data ko airtime ba.</p>
+ </div>
+</section>
+
+<section id="airtime" class="page">
+ <h2>Buy Airtime</h2>
+ <div class="card">
+  <label>Select Network</label>
+  <select id="airNetwork">
+   <option value="">Choose network</option>
+   <option>MTN</option><option>Airtel</option>
+   <option>Glo</option><option>9mobile</option>
+  </select>
+
+  <label>Phone Number</label>
+  <input id="airPhone" type="tel" maxlength="11" placeholder="Enter phone number">
+
+  <label>Amount (₦)</label>
+  <input id="airAmount" type="number" min="50" placeholder="Enter amount">
+
+  <button onclick="demoOrder('Airtime')">Continue</button>
+  <p class="note">Demo only. No payment or airtime will be sent.</p>
+ </div>
+</section>
+
+<section id="data" class="page">
+ <h2>Buy Data</h2>
+ <div class="card">
+  <label>Select Network</label>
+  <select id="dataNetwork">
+   <option value="">Choose network</option>
+   <option>MTN</option><option>Airtel</option>
+   <option>Glo</option><option>9mobile</option>
+  </select>
+
+  <label>Phone Number</label>
+  <input id="dataPhone" type="tel" maxlength="11" placeholder="Enter phone number">
+
+  <label>Select Data Plan</label>
+  <select id="dataPlan">
+   <option value="">Choose plan</option>
+   <option>Small Data Plan</option>
+   <option>Medium Data Plan</option>
+   <option>Large Data Plan</option>
+  </select>
+
+  <button onclick="demoOrder('Data')">Continue</button>
+  <p class="note">Demo only. No data will be purchased.</p>
+ </div>
+</section>
+
+<section id="wallet" class="page">
+ <h2>My Wallet</h2>
+ <div class="card">
+  <div class="amount">₦0.00</div>
+  <p class="demo">DEMO WALLET</p>
+  <p class="note">Real wallet funding and withdrawals are not available yet.</p>
+ </div>
+</section>
+
+<section id="history" class="page">
+ <h2>Transaction History</h2>
+ <div class="card" id="historyList">
+  <p class="note">No demo transactions yet.</p>
+ </div>
+</section>
+
+<section id="account" class="page">
+ <h2>My Account</h2>
+ <div class="card">
+  <p><b class="gold">MSGAMBO DATA</b></p>
+  <p class="note">Account and support services are coming soon.</p>
+  <p class="note">Please do not enter your bank password, PIN, BVN or OTP here.</p>
+ </div>
+</section>
+
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
+ <button onclick="showPage('airtime',this)">📱<br>Airtime</button>
+ <button onclick="showPage('data',this)">🌐<br>Data</button>
+ <button onclick="showPage('history',this)">📋<br>History</button>
+ <button onclick="showPage('account',this)">👤<br>Account</button>
+</nav>
 
 <script>
-fetch('https://msgambo-data.onrender.com/health')
-  .then(response => response.json())
-  .then(data => {
-    console.log('MSGAMBO DATA BACKEND:', data);
-  })
-  .catch(error => {
-    console.log('Backend connection failed:', error);
-  });
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+}
+
+function demoOrder(type){
+ let network,phone,description;
+
+ if(type==='Airtime'){
+  network=document.getElementById('airNetwork').value;
+  phone=document.getElementById('airPhone').value;
+  description='₦'+document.getElementById('airAmount').value;
+  if(!network || !/^[0-9]{11}$/.test(phone) ||
+  Number(document.getElementById('airAmount').value)<50){
+   alert('Please enter valid details.');
+   return;
+  }
+ }else{
+  network=document.getElementById('dataNetwork').value;
+  phone=document.getElementById('dataPhone').value;
+  description=document.getElementById('dataPlan').value;
+  if(!network || !/^[0-9]{11}$/.test(phone) || !description){
+   alert('Please complete all fields.');
+   return;
+  }
+ }
+
+ let order={
+  type:type,
+  network:network,
+  phone:'*******'+phone.slice(-4),
+  description:description,
+  date:new Date().toLocaleString()
+ };
+
+ let orders=JSON.parse(localStorage.getItem('msgamboDemoOrders')||'[]');
+ orders.unshift(order);
+ localStorage.setItem('msgamboDemoOrders',JSON.stringify(orders));
+
+ alert('Demo request recorded. No real transaction was made.');
+ showHistory();
+ showPage('history');
+}
+
+function showHistory(){
+ let orders=JSON.parse(localStorage.getItem('msgamboDemoOrders')||'[]');
+ let area=document.getElementById('historyList');
+
+ if(!orders.length){
+  area.innerHTML='<p class="note">No demo transactions yet.</p>';
+  return;
+ }
+
+ area.innerHTML=orders.map(o=>
+ '<div class="item"><b class="gold">'+o.type+'</b><br>'+
+ o.network+' — '+o.phone+'<br>'+o.description+
+ '<br><small>'+o.date+'</small><br><small>DEMO ONLY</small></div>'
+ ).join('');
+}
+
+showHistory();
 </script>
 
 </body>
-</html></body></html>
+</html>
